@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ff69b4; /* Hot pink */
+  --color-secondary: #ffb6c1; /* Light pink */
+  --color-accent: #ffffff; /* White */
+  --color-fun-bg: #ffe4e1; /* Misty rose */
+}
+
+body {
+  background-color: var(--color-fun-bg);
+  color: var(--color-accent);
+}
+
+header, footer {
+  background-color: var(--color-secondary);
+}
+
+.main-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+button {
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+}
+
+

@@ -40,8 +40,12 @@ function el(tag, cls, html) {
   return n;
 }
 
+// on phones, starting a game also goes fullscreen so the controls have room
+const touch = matchMedia('(pointer: coarse)').matches;
+
 function play(opts) {
   $('play').scrollIntoView({ behavior: 'smooth' });
+  if (touch) game.toggleFullscreen(true);
   game.start(opts);
 }
 
@@ -274,8 +278,9 @@ game.addEventListener('game-win', () => {
 
 /* ------------------------------------------------------------ controls */
 
-$('btnStart').onclick = () => game.start();
-$('btnBoss').onclick = () => game.start({ level: 4 });
+$('btnStart').onclick = () => play();
+$('btnBoss').onclick = () => play({ level: 4 });
+$('btnFull').onclick = () => game.toggleFullscreen(true);
 $('btnMute').onclick = (e) => {
   game.muted = !game.muted;
   e.currentTarget.textContent = game.muted ? 'Unmute' : 'Mute';

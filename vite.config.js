@@ -6,6 +6,8 @@ export default defineConfig({
     root: '.',
     // relative asset paths so the build works from any sub-path (e.g. GitHub Pages)
     base: './',
+    // the game is a local file: dependency; skip pre-bundling so rebuilds show up
+    optimizeDeps: { exclude: ['labubu-brawler'] },
     build: {
         outDir: 'dist',
     },

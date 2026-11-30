@@ -290,3 +290,7 @@ html.joy-glow .cabinet { box-shadow: 0 0 0 4px #ffe66b, 0 0 60px 10px rgba(255, 
   .shake, .page-banner.on, .combo-pop.pop, .pixel { animation-duration: 0.01s; }
   html[data-stage="win"] body { animation: none; }
 }
+
+/* game fullscreen (CSS fallback on phones): lift it above the sticky top bar */
+html:has(labubu-brawler[fullscreen]) main { z-index: 100; }
+html:has(labubu-brawler[fullscreen]) .topbar { visibility: hidden; }

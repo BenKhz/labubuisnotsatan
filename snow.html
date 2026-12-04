@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowed Earth · A Holiday Snowball Brawl</title>
+    <meta name="description" content="A holiday snowball artillery game: aim, mind the wind, and blast the snowy ridge to bits. Play the CPU or friends online, no sign-up.">
+    <style>
+        :root {
+            --accent: var(--sky);
+            --stage-bg: radial-gradient(circle at 20% 0%, #1d2f5c 0%, #101a36 45%, #070b1a 100%);
+        }
+        .title, .heading { color: #eaf4ff; text-shadow: 3px 3px 0 #10203f, 6px 6px 0 var(--sky); }
+        .heading { text-shadow: 3px 3px 0 #10203f, 5px 5px 0 var(--sky); }
+        .topbar nav a:first-child { background: var(--sky); }
+        .logo { color: #eaf4ff; text-shadow: 2px 2px 0 #10203f, 4px 4px 0 var(--sky); }
+        .logo span { color: var(--gold); text-shadow: 2px 2px 0 #10203f, 4px 4px 0 var(--pink); }
+        .cabinet { background: linear-gradient(180deg, #1c2d55, #101a36); }
+        .cabinet snowed-earth { max-width: none; border-radius: 6px; overflow: hidden; }
+        .snow-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .snow-card { background: var(--ink-2); border-radius: 10px; padding: 1rem 1.1rem; box-shadow: 0 0 0 3px var(--line); }
+        .snow-card h3 { font: 900 1rem var(--mono); color: var(--gold); margin: 0 0 0.5rem; }
+        .snow-card p, .snow-card li { color: var(--muted); margin: 0.25rem 0; }
+        .snow-card ul, .snow-card ol { padding-left: 1.2rem; margin: 0; }
+        .room-share { display: none; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .room-share.on { display: flex; }
+        .room-share code { font: 900 1rem var(--mono); color: var(--gold); letter-spacing: 0.15em; }
+        .flakes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .flakes i {
+            position: absolute; top: -10px; width: 4px; height: 4px; background: #eaf4ff; opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
+        .footer a { color: var(--sky); }
+        @media (prefers-reduced-motion: reduce) { .flakes { display: none; } }
+    </style>
+  <script type="module" crossorigin src="./assets/snow-DQCRIXBw.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/styles-DpCrGNox.js">
+  <link rel="stylesheet" crossorigin href="./assets/styles-CizghcOh.css">
+</head>
+<body>
+    <div class="flakes" id="flakes" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a href="./index.html" class="logo">SNOWED<span>EARTH</span></a>
+        <nav>
+            <a href="#play">❄ Play</a>
+            <a href="#how">How to play</a>
+            <a href="#online">Online</a>
+            <a href="./index.html">← Labubu Brawler</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="play" class="panel play">
+            <p class="kicker">Happy holidays from the fuzzy monsters</p>
+            <h1 class="title">SNOWED EARTH</h1>
+            <p class="lede">Little snow critters, one snowy ridge, and a lot of snowballs. Set your angle and power, check the wind, and blast the ground out from under everyone else. Last critter standing wins.</p>
+
+            <div class="cabinet">
+                <snowed-earth id="snow" players="human,cpu" rounds="3"></snowed-earth>
+            </div>
+
+            <div class="play-bar">
+                <span class="chip" id="snowChip">PRESS START</span>
+                <div class="room-share" id="roomShare">
+                    <span class="chip">ROOM <code id="roomCode"></code></span>
+                    <button id="btnCopy" class="ghost">Copy invite link</button>
+                </div>
+                <div class="buttons">
+                    <button id="btnStart">▶ Play the CPU</button>
+                    <button id="btnHost" class="ghost">Host online game</button>
+                    <button id="btnFull" class="ghost">⛶ Fullscreen</button>
+                    <button id="btnMute" class="ghost">Mute</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="panel">
+            <p class="kicker">How to play</p>
+            <h2 class="heading">AIM. THROW. AVALANCHE.</h2>
+            <div class="snow-grid">
+                <div class="snow-card">
+                    <h3>Aim &amp; throw</h3>
+                    <ul>
+                        <li><kbd>←</kbd> <kbd>→</kbd> angle, <kbd>↑</kbd> <kbd>↓</kbd> power</li>
+                        <li><kbd>Space</kbd> throw</li>
+                        <li>Touch: drag on the field from your critter, then tap THROW</li>
+                    </ul>
+                </div>
+                <div class="snow-card">
+                    <h3>Move &amp; arm up</h3>
+                    <ul>
+                        <li><kbd>A</kbd> <kbd>D</kbd> walk (limited fuel each turn)</li>
+                        <li><kbd>Q</kbd> <kbd>E</kbd> change weapon</li>
+                        <li><kbd>P</kbd> / <kbd>Esc</kbd> pause</li>
+                    </ul>
+                </div>
+                <div class="snow-card">
+                    <h3>The arsenal</h3>
+                    <p>Snowball, Slush Bomb, Flurry, Snow Cone, Icicle (drills through snow) and Snow Drift (builds cover instead of blasting it). Craters collapse, and critters take fall damage when the ground gives way.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="online" class="panel">
+            <p class="kicker">No sign-up, no server</p>
+            <h2 class="heading">PLAY WITH FRIENDS</h2>
+            <div class="snow-grid">
+                <div class="snow-card">
+                    <h3>Host</h3>
+                    <ol>
+                        <li>Press <b>Host online game</b> (or PLAY ONLINE → HOST in the game).</li>
+                        <li>Send friends the 4-letter code or the invite link.</li>
+                        <li>Fill empty seats with CPUs if you like, then start.</li>
+                    </ol>
+                </div>
+                <div class="snow-card">
+                    <h3>Join</h3>
+                    <p>Open your friend's invite link, or pick PLAY ONLINE → JOIN and type the code. Up to 4 players per room.</p>
+                </div>
+                <div class="snow-card">
+                    <h3>Good to know</h3>
+                    <p>Browsers connect directly to each other. Online games can't be paused; press Esc twice to leave. A few strict work or mobile networks block direct connections.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-big">NOT SATAN. JUST SNOWY.</p>
+        <p><a href="./index.html">← Back to Labubu Brawler</a> · An original fan-made pixel game. All art drawn in code.</p>
+    </footer>
+
+</body>
+</html>

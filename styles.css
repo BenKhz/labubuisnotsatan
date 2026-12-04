@@ -79,6 +79,8 @@ body::before {
 }
 .topbar nav a:hover { color: var(--gold); border-color: var(--line); }
 .topbar nav a:first-child { color: var(--ink); background: var(--gold); }
+.topbar nav a.holiday { color: #eaf4ff; border-color: var(--sky); }
+.topbar nav a.holiday:hover { color: var(--ink); background: var(--sky); }
 
 /* --------------------------------------------------------------- layout */
 main {

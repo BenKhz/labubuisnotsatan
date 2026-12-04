@@ -18,6 +18,7 @@
     "vite": "^7.0.6"
   },
   "dependencies": {
-    "labubu-brawler": "file:../labubu-brawler/packages/game"
+    "labubu-brawler": "file:../labubu-brawler/packages/game",
+    "snowed-earth": "file:../labubu-brawler/packages/snowed-earth"
   }
 }
